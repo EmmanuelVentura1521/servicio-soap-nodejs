@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<definitions
+    name="ClienteService"
+    targetNamespace="http://ejemplo.com/clientes"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:tns="http://ejemplo.com/clientes"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Tipos de datos -->
+    <types>
+        <xsd:schema targetNamespace="http://ejemplo.com/clientes">
+
+            <xsd:element name="GetClienteRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element
+                            name="ClienteID"
+                            type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetClienteResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element
+                            name="Nombre"
+                            type="xsd:string"/>
+                        <xsd:element
+                            name="Correo"
+                            type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+        </xsd:schema>
+    </types>
+
+    <!-- Mensaje de entrada -->
+    <message name="GetClienteInput">
+        <part
+            name="parameters"
+            element="tns:GetClienteRequest"/>
+    </message>
+
+    <!-- Mensaje de salida -->
+    <message name="GetClienteOutput">
+        <part
+            name="parameters"
+            element="tns:GetClienteResponse"/>
+    </message>
+
+    <!-- Operación -->
+    <portType name="ClientePortType">
+
+        <operation name="GetCliente">
+
+            <input
+                message="tns:GetClienteInput"/>
+
+            <output
+                message="tns:GetClienteOutput"/>
+
+        </operation>
+
+    </portType>
+
+    <!-- Configuración SOAP -->
+    <binding
+        name="ClienteBinding"
+        type="tns:ClientePortType">
+
+        <soap:binding
+            style="document"
+            transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <operation name="GetCliente">
+
+            <soap:operation
+                soapAction="GetCliente"/>
+
+            <input>
+                <soap:body use="literal"/>
+            </input>
+
+            <output>
+                <soap:body use="literal"/>
+            </output>
+
+        </operation>
+
+    </binding>
+
+    <!-- Dirección del servicio -->
+    <service name="ClienteService">
+
+        <port
+            name="ClientePort"
+            binding="tns:ClienteBinding">
+
+            <soap:address
+                location="http://localhost:8000/soap"/>
+
+        </port>
+
+    </service>
+
+</definitions>
